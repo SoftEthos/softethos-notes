@@ -21,7 +21,7 @@ Keep a name, idea or project at the top level. Write the rest underneath as it h
 
 Choose one way to run the app. Both builds include the desktop, CLI and MCP server.
 
-- **Installer** — In the download folder, run `sudo apt install ./softethos-notes_0.4.7~rc.4_amd64.deb`. Read the proposed changes. Open **SoftEthos Notes** from the app menu.
+- **Installer** — In the download folder, run `sudo apt install ./softethos-notes_0.4.7.rc.4_amd64.deb`. Read the proposed changes. Open **SoftEthos Notes** from the app menu.
 - **Portable** — Extract the archive somewhere permanent. In that folder run `./register-notebooks` once without sudo for the icon, dock shortcuts and double-click support. Run `./softethos-notes`. If you only want to try the app, you may skip registration.
 
 Choose **New Notebook**, select a local folder and type **Long View**. The app adds `.bnotes`. The picker starts in Documents if available, then remembers the last folder you chose for this edition. **Open Notebook** reopens an existing file. Cancelling creates nothing.
