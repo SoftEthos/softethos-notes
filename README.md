@@ -1,5 +1,16 @@
 # SoftEthos Notes
 
+<img src="notes-desktop/ui/icon.png" width="72" alt="SoftEthos Notes icon">
+
+**[Download SoftEthos Notes 0.4.7-rc.4](https://github.com/SoftEthos/softethos-notes/releases/tag/v0.4.7-rc.4)** · [CLI and MCP](INTERFACES.md) · [For developers](EXTENDING.md)
+
+A small, local, append-only text notebook for people and AI assistants. No account required. The desktop app, command line, and MCP server use the same local notebook.
+
+![SoftEthos Notes demonstration with fictional entries](docs/jane-smith.png)
+
+Looking for attachments? Try the experimental [SoftEthos Files](https://github.com/SoftEthos/softethos-files).
+
+
 **Release candidate · 0.4.7-rc.4 · Ubuntu 24.04 / Linux x86-64**
 
 Write it down first. Decide what it means later.
