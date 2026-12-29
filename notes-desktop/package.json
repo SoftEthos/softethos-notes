@@ -1,0 +1,8 @@
+{
+  "name": "softethos-notes-ui",
+  "private": true,
+  "version": "0.4.7-rc.4",
+  "license": "MIT",
+  "scripts": {"build":"tsc -p tsconfig.json"},
+  "devDependencies": {"typescript":"5.9.3"}
+}

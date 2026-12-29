@@ -1,0 +1,23 @@
+#!/bin/sh
+# Keep the familiar shortcut safe for first use. The trial is explicit.
+set -eu
+if [ "$#" -eq 0 ]; then
+  unset SOFTETHOS_NOTES_DB SOFTETHOS_NOTES_TRIAL
+  exec "$(dirname "$0")/softethos-notes"
+fi
+if [ "$#" -ne 1 ] || [ "$1" != "--trial" ]; then
+  echo 'Usage: ./try-notes [--trial]' >&2
+  exit 2
+fi
+cd "$(dirname "$0")"
+if [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+  echo 'A graphical desktop is required. Use ./notes or ./notes-mcp for headless work.' >&2
+  exit 1
+fi
+umask 077
+mkdir -p trial
+notebook="$PWD/trial/Notes.bnotes"
+export SOFTETHOS_NOTES_DB="$notebook"
+export SOFTETHOS_NOTES_TRIAL=1
+printf 'Trial notebook at %s\nRun ./try-notes --trial again to reopen it.\n' "$notebook"
+exec ./softethos-notes-portable

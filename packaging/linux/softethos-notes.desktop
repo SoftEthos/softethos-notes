@@ -1,0 +1,20 @@
+[Desktop Entry]
+Name=SoftEthos Notes
+Comment=Keep notes and their entries in local notebooks
+Type=Application
+Exec=softethos-notes %f
+Icon=softethos-notes
+Terminal=false
+StartupWMClass=Softethos-notes
+MimeType=application/x-softethos-notes;
+Categories=Office;
+Keywords=notes;entries;notebook;
+Actions=NewNotebook;OpenNotebook;
+
+[Desktop Action NewNotebook]
+Name=New Notebook…
+Exec=softethos-notes --new-notebook
+
+[Desktop Action OpenNotebook]
+Name=Open Notebook…
+Exec=softethos-notes --open-notebook

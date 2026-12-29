@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-softethos-notes">
+    <comment>SoftEthos Notes notebook</comment>
+    <icon name="softethos-notes"/>
+    <generic-icon name="softethos-notes"/>
+    <glob pattern="*.bnotes" weight="80"/>
+  </mime-type>
+</mime-info>

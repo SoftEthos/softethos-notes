@@ -1,0 +1,6 @@
+{
+  "identifier": "main-window",
+  "description": "Read the window title and wait for saves before closing.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "core:window:allow-title", "core:window:allow-destroy"]
+}

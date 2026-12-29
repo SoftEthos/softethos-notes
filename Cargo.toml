@@ -1,0 +1,10 @@
+[workspace]
+members = ["notes-core", "notes-cli", "notes-mcp", "notes-desktop/src-tauri"]
+default-members = ["notes-core", "notes-cli", "notes-mcp"]
+resolver = "2"
+
+[profile.release]
+strip = true
+opt-level = 2
+[profile.dev]
+debug = 0

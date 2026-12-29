@@ -1,0 +1,15 @@
+[package]
+name = "notes-mcp"
+version = "0.4.7-rc.4"
+license = "MIT"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "notes-mcp"
+path = "src/main.rs"
+
+[dependencies]
+notes-core = { path = "../notes-core" }
+serde_json = "1"
+clap = { version = "4", features = ["derive", "env"] }

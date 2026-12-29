@@ -1,0 +1,15 @@
+#!/bin/sh
+# GTK uses the final executable name on Wayland. Keep relative book paths
+# relative to the caller even when this launcher lives elsewhere.
+set -eu
+root=$(CDPATH='' cd -P "$(dirname "$0")" && pwd)
+if [ "$#" -eq 0 ]; then
+  data=${XDG_DATA_HOME:-"$HOME/.local/share"}
+  case "$data" in /*) ;; *) data="$HOME/.local/share" ;; esac
+  id=softethos-notes-portable
+  icon="$data/icons/hicolor/256x256/apps/$id.png"
+  if [ ! -f "$data/applications/$id.desktop" ] || [ "$(readlink "$icon" || :)" != "$root/integration/softethos-notes.png" ]; then
+    printf '%s\n' 'For the SoftEthos Notes dock icon and New/Open menu, run ./register-notebooks in this SoftEthos Notes folder.' >&2
+  fi
+fi
+exec "$root/softethos-notes-portable" "$@"

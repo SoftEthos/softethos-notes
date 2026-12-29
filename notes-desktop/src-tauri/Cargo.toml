@@ -1,0 +1,24 @@
+[package]
+name = "notes-desktop"
+version = "0.4.7-rc.4"
+license = "MIT"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+# Keep GTK's normal X11 and Wayland input. The optional raw X11 device
+# listener is unused and can receive key releases while Xlib shuts down.
+tauri = { version = "2.13.1", default-features = false, features = [
+  "custom-protocol", "wry", "compression", "common-controls-v6", "dynamic-acl", "dbus"
+] }
+serde_json = "1"
+notes-core = {path = "../../notes-core"}
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.19"
+
+[dev-dependencies]
+tauri = { version = "2.13.1", default-features = false, features = ["test"] }

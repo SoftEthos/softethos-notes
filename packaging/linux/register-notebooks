@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Opt in to double-click opening from this extracted Linux folder."""
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+
+
+def desktop_command(path):
+    # Escape Exec syntax first, then the desktop entry's own backslash syntax.
+    text = str(path)
+    if any(c in text for c in "\r\n\t="):
+        raise SystemExit("Move this folder to a path without line breaks, tabs or '=' first.")
+    quoted = "".join("\\" + c if c in '\\"$`' else c for c in text)
+    # GLib checks argv[0] before it expands %% escaping. Use env only for
+    # percent-bearing folders so that check sees a literal executable name.
+    prefix = "/usr/bin/env -- " if "%" in text else ""
+    return prefix + '"' + quoted.replace("\\", "\\\\").replace("%", "%%") + '"'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--remove", action="store_true", help="remove this edition's portable launcher")
+    remove = parser.parse_args().remove
+    root = Path(__file__).resolve().parent
+    template, = (root / "integration").glob("*.desktop")
+    app = template.stem
+    portable = app + "-portable"
+    binary = root / portable
+    data = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+    if not data.is_absolute():
+        data = Path.home() / ".local/share"
+    desktop = data / "applications" / (portable + ".desktop")
+    mime = data / "mime/packages" / (portable + ".xml")
+    icon = data / "icons/hicolor/256x256/apps" / (portable + ".png")
+    for tool in ("update-desktop-database", "update-mime-database"):
+        if not shutil.which(tool):
+            raise SystemExit("Install desktop-file-utils and shared-mime-info to register notebooks.")
+
+    # Never edit mimeapps.list or replace an unrelated launcher or icon.
+    marker = "X-SoftEthos-Portable=true"
+    for path, key in ((desktop, marker), (mime, "<!-- SoftEthos portable -->")):
+        if path.is_symlink() or (path.exists() and key not in path.read_text(encoding="utf-8")):
+            raise SystemExit(f"Unexpected file at {path}. Leaving it in place.")
+    if icon.exists() and not icon.is_symlink():
+        raise SystemExit(f"Unexpected file at {icon}. Leaving it in place.")
+
+    # The portable ID is per edition. Do not replace or remove another copy.
+    command = desktop_command(binary)
+    if ((icon.is_symlink() and icon.readlink() != template.with_suffix(".png")) or
+            (desktop.is_file() and f"Exec={command} %f" not in desktop.read_text(encoding="utf-8").splitlines())):
+        raise SystemExit("Another SoftEthos Notes folder owns this launcher. "
+                         "Run ./register-notebooks --remove in that folder first.")
+
+    if remove:
+        for path in (desktop, mime, icon):
+            path.unlink(missing_ok=True)
+    else:
+        if not os.access(binary, os.X_OK):
+            raise SystemExit(f"Cannot launch {binary}. Extract the entire archive first.")
+        entries = template.read_text(encoding="utf-8").splitlines()
+        main_entry = False
+        for i, line in enumerate(entries):
+            if line.startswith("["):
+                main_entry = line == "[Desktop Entry]"
+            elif main_entry and line.startswith("Name="):
+                entries[i] += " (portable)"
+            elif line.startswith("Exec="):
+                # Replace only the binary, retaining %f or the action switch.
+                entries[i] = line.replace("Exec=" + app, "Exec=" + command, 1)
+            elif main_entry and line.startswith("StartupWMClass="):
+                entries[i] = "StartupWMClass=" + binary.name.capitalize()
+            elif main_entry and line.startswith("Icon="):
+                entries[i] = "Icon=" + portable
+        entries.insert(1, marker)
+        xml = template.with_suffix(".xml").read_text(encoding="utf-8")
+        xml = xml.replace(f'name="{app}"', f'name="{portable}"')
+        for path in (desktop, mime, icon):
+            path.parent.mkdir(parents=True, exist_ok=True)
+        icon.unlink(missing_ok=True)
+        icon.symlink_to(template.with_suffix(".png"))
+        mime.write_text(xml + "<!-- SoftEthos portable -->\n", encoding="utf-8")
+        desktop.write_text("\n".join(entries + [""]), encoding="utf-8")
+
+    # Help running desktops refresh the icon when re-registering.
+    theme = data / "icons/hicolor"
+    if theme.is_dir():
+        os.utime(theme, None)
+    for tool, path in (("update-mime-database", data / "mime"),
+                       ("update-desktop-database", data / "applications")):
+        if path.is_dir():
+            subprocess.run([tool, str(path)], check=True)
+    if remove:
+        print("Removed SoftEthos Notes (portable). Your notebooks are unchanged.")
+    else:
+        version = next((s.partition("=")[2] for s in entries if s.startswith("X-SoftEthos-Version=")), "")
+        print(f"Registered SoftEthos Notes {version} (portable) in {root}")
+        print("Start with ./softethos-notes for New Notebook or Open Notebook.")
+        # Report an existing user choice without taking it over.
+        if shutil.which("xdg-mime"):
+            try:
+                choice = subprocess.run(["xdg-mime", "query", "default", "application/x-softethos-notes"],
+                                        capture_output=True, text=True, timeout=4).stdout.strip()
+            except (OSError, subprocess.TimeoutExpired):
+                choice = ""
+            if choice and choice != desktop.name:
+                print(f"Double-clicks still use {choice}. To change this, use Open With on a .bnotes notebook and select SoftEthos Notes (portable).")
+
+
+if __name__ == "__main__":
+    main()

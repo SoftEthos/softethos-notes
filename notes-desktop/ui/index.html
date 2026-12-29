@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftEthos Notes</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script defer src="close-guard.js"></script>
+</head>
+<body>
+<header>
+  <button id="home" title="Home (Ctrl+N)"><img src="icon.png" alt="" width="33" height="33"><span dir="auto">SoftEthos Notes</span></button>
+  <div id="details">
+    <div id="locationBox" hidden>
+      <button id="location" aria-expanded="false" aria-controls="locationPanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6a1.5 1.5 0 0 1 1.5-1.5h5l2.5 3H20A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18Z"/></svg>
+        <span><bdi dir="ltr"></bdi></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="locationPanel" role="group" aria-label="Notebook location" hidden>
+        <div id="fullPath" dir="ltr" tabindex="0"></div>
+        <div class="locationActions">
+          <button id="showInFiles">Show in Files</button>
+          <button id="copyPath">Copy File Path</button>
+        </div>
+        <p id="locationStatus" role="status" hidden></p>
+      </div>
+    </div>
+    <div id="provenance">
+      <button id="contributor" disabled aria-haspopup="dialog" title="Set your name for new entries">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v2"/></svg>
+        <bdi>Set name</bdi>
+      </button>
+      <label><input id="showProvenance" type="checkbox" autocomplete="off">Show provenance</label>
+    </div>
+  </div>
+  <div id="books" role="group" aria-label="Notebooks">
+    <button id="newBook" aria-label="New Notebook" title="New Notebook (Ctrl+Shift+N)" aria-keyshortcuts="Control+Shift+N">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5Zm0 0v6h5M12 12v6m-3-3h6"/></svg>
+      <span>New<span class="noun"> Notebook</span></span>
+    </button>
+    <button id="openBook" aria-label="Open Notebook" title="Open Notebook (Ctrl+O)" aria-keyshortcuts="Control+O">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h6l2 2h9v3M3 19l3-9h16l-3 9Z"/></svg>
+      <span>Open<span class="noun"> Notebook</span></span>
+    </button>
+  </div>
+  <label class="search">
+    <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+    <input id="search" type="search" maxlength="1024" placeholder="Search notes" aria-label="Search all notes" autocomplete="off">
+    <kbd>Ctrl K</kbd>
+  </label>
+</header>
+<main>
+  <div id="bookError" role="alert" hidden><span></span><button>Dismiss</button></div>
+  <button id="back" hidden><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button>
+  <div id="filter" hidden>
+    <span dir="auto"></span>
+    <button id="clearFilter">Clear filter</button>
+  </div>
+  <section id="current" hidden><h1 dir="auto"></h1><small></small></section>
+  <form id="capture" autocomplete="off">
+    <textarea id="write" rows="1" autofocus aria-label="New note" placeholder="Write a note…"></textarea>
+    <button id="saveNote" aria-label="Save" title="Save (Enter)" disabled><svg viewBox="0 0 24 24"><path d="M20 5v9H4m6-6-6 6 6 6"/></svg></button>
+  </form>
+  <div id="toolbar" hidden>
+    <span id="count"></span>
+    <button id="prev" hidden></button>
+    <button id="next" hidden></button>
+  </div>
+  <div id="error" role="alert" hidden><span></span><button>Retry</button></div>
+  <section id="feed" aria-label="Notes"></section>
+  <div id="status" role="status" hidden><span></span><button id="review">Review draft</button></div>
+</main>
+<dialog aria-labelledby="title">
+  <form method="dialog">
+    <h2 id="title"></h2>
+    <p></p>
+    <textarea id="draft" rows="4" aria-label="Unsaved draft"></textarea>
+    <div><button id="discard" type="button">Discard draft</button><button>Back</button><button type="button" id="retry">Retry save</button></div>
+  </form>
+</dialog>
+<dialog id="nameDialog" aria-labelledby="nameTitle">
+  <form autocomplete="off">
+    <h2 id="nameTitle"><label for="name">Your name (optional)</label></h2>
+    <p id="nameHelp">New entries will show this name. Leave it blank for <b>Unknown</b>. Changing your name starts a new session and sets the default for future windows.</p>
+    <input id="name" placeholder="Unknown" aria-describedby="nameHelp" dir="auto">
+    <p id="nameError" role="alert" hidden></p>
+    <div><button id="cancelName" type="button">Cancel</button><button id="saveName">Save name</button></div>
+  </form>
+</dialog>
+</body>
+</html>
